@@ -23,6 +23,8 @@ can blow a fuse or damage the radio's main board. Read
   won't work.
 - **A multimeter.** An oscilloscope is useful but not essential; see step 5.
 - **A Windows PC** for ACC Spectrum Viewer and YWC.
+- **The radio on Yaesu's own firmware.** Modified firmware (for example
+  SQ9PD's for the FTDX10) can change the frames, and isn't supported.
 - Heat-shrink, and labels or tape to mark the ground wire.
 
 **Check your board's LED pin.** Version 1.1 of the DevKitC-1 has its LED on
@@ -176,3 +178,7 @@ is in the YWC manual under
 
 If you get stuck, or get it working on an FTDX101D or FTDX10, please open an
 [issue](https://github.com/mm5agm/Yaesu_ACC_Spectrum/issues).
+When you report a fault, please say which firmware the radio is running: the
+version, and whether it is Yaesu's own or a modified one. Only Yaesu's own
+firmware is supported. If you use a modified one, please check the fault also
+happens on Yaesu's firmware first.
