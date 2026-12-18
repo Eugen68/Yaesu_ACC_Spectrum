@@ -18,6 +18,10 @@ frame; the library and the viewer tell the two apart on their own (see
 same as the MP. If you have one, I'd like to hear how it goes. The FT-710 doesn't need it: it
 already sends its scope over USB.
 
+Only Yaesu's own radio firmware is supported. Modified firmware, such as
+SQ9PD's for the FTDX10, can send different frames. If you report a fault,
+please say which firmware your radio runs.
+
 ![ACC Spectrum Viewer: Main on 14,074 kHz and Sub on 18,100 kHz, each a trace above a waterfall with the FT8 signals, and beside each its audio scope: the AF-FFT from 0 to 4 kHz above an audio waterfall. The wiring check along the bottom is all green.](docs/images/viewer.png)
 
 ## What's here
