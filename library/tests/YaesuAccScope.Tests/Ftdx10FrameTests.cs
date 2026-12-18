@@ -16,6 +16,8 @@ public class Ftdx10FrameTests
     [InlineData("ftdx10-14074-1m", 14_074_000, 1_000_000, ScopePlacement.Center, 14_074_000)]
     [InlineData("ftdx10-7074-100k", 7_074_000, 100_000, ScopePlacement.Center, 7_074_000)]
     [InlineData("ftdx10-ton-1k", 863_000, 20_000, ScopePlacement.Center, 863_000)]
+    // SP3L's FTDX10 sends 8 more bytes at 3054 to 3061; 0.4.1 took it for an FTdx101.
+    [InlineData("sp3l-7033-center", 7_033_940, 20_000, ScopePlacement.Center, 7_033_940)]
     // Cursor and Fix take the centre from the left edge the radio sends (byte 3046).
     [InlineData("ftdx10-14074-20k-cursor", 14_074_000, 20_000, ScopePlacement.Cursor, 14_064_000)]
     [InlineData("ftdx10-14074-20k-fix", 14_074_000, 20_000, ScopePlacement.Fix, 14_256_000)]

@@ -160,13 +160,14 @@ but the data ends at byte 3049, and the tuning sits in other bytes.
 | 3034-3037 | The passband marker, VFO + 1500 Hz in USB, BE | 3036-3039 |
 | 3038-3041 | The VFO, BE, and again at 3042-3045 | 3068-3071 |
 | 3046-3049 | Left edge of the span, BE | 3076-3079 |
-| 3050 on | Zero | VFO B, Sub's tuning and more |
+| 3050 on | Zero on Eugene's radio; SP3L's sends 8 more bytes at 3054-3061 | VFO B, Sub's tuning and more |
 
 The span byte's low 4 bits are the same span list. **Its top 2 bits number the
 placement differently:** 0 = Center, 1 = Cursor, 2 = Fix.
 
-The library tells the two apart from the frame alone: an FTDX10 frame has zeros
-from byte 3050 and a VFO at 3038. `AccSerialReader` takes the first frame's
+The library tells the two apart from the frame alone: an FTdx101 frame has a VFO
+at 3068, and an FTDX10 frame has none there but the same VFO at 3038 and 3042.
+(Up to 0.4.1 it looked for zeros from byte 3050, which SP3L's FTDX10 doesn't send.) `AccSerialReader` takes the first frame's
 answer, then changes layout only after 5 frames in a row (a fifth of a second)
 read as the other radio, so one garbled frame can't flip it. VFO B isn't sent. The scope LEVEL isn't sent
 either: it only moves the levels.
