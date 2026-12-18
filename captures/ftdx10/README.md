@@ -22,6 +22,11 @@ named), VFO B on 7.200.000.
 | ftdx10-14074-20k-level30.bin | 14.074.000, span 20k, Center, LEVEL +30 |
 | ftdx10-ton-1k.bin | An AM carrier on 864 kHz, VFO on 863.000 USB: a 1 kHz tone |
 
+`sp3l-7033-center.bin` comes from a second FTDX10, SP3L's (YWC #431), taken on
+2026-12-18 with firmware 3.0.7 in SPI mode 2: 7.033.940, span 20k, Center. His frames
+carry 8 more bytes than Eugene's, at 3054 to 3061, so the data ends at 3062. Library
+0.4.1 took them for an FTdx101's and found no frequency; 0.4.2 goes by the VFOs.
+
 The audio scope captures, taken on 2026-11-21 on 7.021.000, span 20k, Center,
 each with one of the radio's audio scope settings changed from the first:
 

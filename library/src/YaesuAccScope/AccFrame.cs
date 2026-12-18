@@ -155,16 +155,20 @@ namespace YaesuAccScope
         }
 
         /// <summary>
-        /// An FTDX10 frame ends at byte 3049, so bytes 3050 to 3101, where the
-        /// FTdx101 keeps both VFOs, are zero, and its own VFO sits at 3038.
+        /// The FTdx101 keeps Main's VFO at 3068. The FTDX10 keeps its VFO at 3038
+        /// and again at 3042, and has nothing there. Eugene's FTDX10 sends zeros
+        /// from byte 3050 on, but SP3L's sends 8 more bytes at 3054 to 3061
+        /// (captures/ftdx10/sp3l-7033-center.bin), so a non-zero byte there
+        /// doesn't make a frame an FTdx101's: the VFOs decide.
         /// </summary>
         private static AccRadio DetectRadio(byte[] raw)
         {
-            for (int i = 3050; i < MinLength; i++)
-                if (raw[i] != 0) return AccRadio.Ftdx101;
+            if (IsVfo(ReadUInt32BigEndian(raw, 3068))) return AccRadio.Ftdx101;
             long vfo = ReadUInt32BigEndian(raw, 3038);
-            return vfo >= 30_000 && vfo <= 75_000_000 ? AccRadio.Ftdx10 : AccRadio.Ftdx101;
+            return IsVfo(vfo) && vfo == ReadUInt32BigEndian(raw, 3042) ? AccRadio.Ftdx10 : AccRadio.Ftdx101;
         }
+
+        private static bool IsVfo(long hz) => hz >= 30_000 && hz <= 75_000_000;
 
         internal static long ReadUInt32BigEndian(byte[] b, int at) =>
             ((long)b[at] << 24) | ((long)b[at + 1] << 16) | ((long)b[at + 2] << 8) | b[at + 3];
