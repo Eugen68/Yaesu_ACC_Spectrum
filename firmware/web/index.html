@@ -61,17 +61,22 @@ const P101 = ["Cursor", "Center", "Fix"], P10 = ["Center", "Cursor", "Fix"];
 
 function be32(b, o) { return b[o] * 16777216 + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3]; }
 
+function isVfo(hz) { return hz >= 30000 && hz <= 75e6; }
+
+// As in the library (0.4.2): the FTdx101 keeps Main's VFO at 3068. The FTDX10
+// has nothing there and keeps its VFO at 3038 and again at 3042. Some FTDX10s
+// send more bytes after 3049, so a non-zero byte there doesn't decide it.
 function isFtdx10(b) {
-  for (let i = 3050; i < Math.min(b.length, 3102); i++) if (b[i]) return false;
+  if (isVfo(be32(b, 3068))) return false;
   const v = be32(b, 3038);
-  return v >= 30000 && v <= 75e6;
+  return isVfo(v) && v === be32(b, 3042);
 }
 
 function receiver(b, levelsAt, vfoAt, leftAt, spanAt, places) {
   const vfo = be32(b, vfoAt), left = be32(b, leftAt), sb = b[spanAt];
   const span = (sb & 15) < SPANS.length ? SPANS[sb & 15] : 0;
   const place = places[sb >> 6];
-  const valid = vfo >= 30000 && vfo <= 75e6 && span > 0 && !!place;
+  const valid = isVfo(vfo) && span > 0 && !!place;
   const centre = place === "Center" ? vfo : left + span / 2;
   const levels = new Uint8Array(POINTS);
   for (let i = 0; i < POINTS; i++) levels[i] = 255 - b[levelsAt + i];
